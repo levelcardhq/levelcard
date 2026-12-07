@@ -10,16 +10,16 @@
   panel.style.cssText = 'display:none;position:fixed;right:16px;bottom:70px;z-index:9999;width:min(320px,calc(100vw - 32px));background:#111;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:12px;font:14px Work Sans,sans-serif';
   panel.innerHTML = '<video autoplay playsinline muted style="width:100%;border-radius:12px;background:#000;min-height:120px"></video><audio autoplay playsinline></audio>' +
     '<div class="mira-msg" style="margin:8px 0;min-height:20px;font-size:13px;opacity:.9"></div>' +
-    '<div style="font-size:11px;opacity:.55;margin-bottom:8px">Sam is an AI. Calls are recorded by Nuance and sent to the Level team as a written transcript. Do not share private or financial details.</div>' +
+    '<div style="font-size:11px;opacity:.55;margin-bottom:8px">Sam is an AI. Calls may be recorded by Nuance. Nothing is sent to the Level team, so email levelcardhq@gmail.com to reach us. Do not share private or financial details.</div>' +
     '<button type="button" class="mira-end" style="background:#333;color:#fff;border:0;border-radius:8px;padding:8px 12px;cursor:pointer">End call</button>';
   document.body.appendChild(panel);
   var video = panel.querySelector('video'), audio = panel.querySelector('audio'), msg = panel.querySelector('.mira-msg');
   var conv = null, sdkP = null, timer = null;
-  var FORM_URL = 'https://formspree.io/f/mkndqvaz'; // existing Level form; change here to reroute call transcripts
+  var FORM_URL = ''; /* transcript emailing is OFF until delivery is confirmed: was https://formspree.io/f/mkndqvaz */ // // existing Level form; change here to reroute call transcripts
   var turns = [], liveOut = '', userDone = {}, startedAt = 0, sent = false;
   function flushOut() { if (liveOut.trim()) turns.push({ who: 'Sam', text: liveOut.trim() }); liveOut = ''; }
   function sendTranscript() {
-    if (sent) return; sent = true;
+    if (sent || !FORM_URL) return; sent = true;
     flushOut();
     var said = Object.keys(userDone).length;
     if (!said) return; // nobody spoke: nothing to send
