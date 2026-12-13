@@ -12,12 +12,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <style>
         .policy-wrap { max-width: 760px; margin: 0 auto; padding: 72px 24px 88px; }
-        .policy-wrap h1 { font-family:'Work Sans',sans-serif; font-size: 2.25rem; font-weight: 800; color:#130D2E; margin-bottom: 6px; }
-        .policy-wrap .updated { color:#6B7280; font-size: 0.95rem; margin-bottom: 36px; }
-        .policy-wrap h2 { font-family:'Work Sans',sans-serif; font-size: 1.2rem; font-weight: 700; color:#130D2E; margin: 30px 0 8px; }
-        .policy-wrap p, .policy-wrap li { font-family:'Work Sans',sans-serif; color:#374151; font-size: 1rem; line-height: 1.65; }
+        .policy-wrap h1 { font-family:'Work Sans',sans-serif; font-size: 2.25rem; font-weight: 800; color:#f5f3ff; margin-bottom: 6px; }
+        .policy-wrap .updated { color:#b9b4d6; font-size: 0.95rem; margin-bottom: 36px; }
+        .policy-wrap h2 { font-family:'Work Sans',sans-serif; font-size: 1.2rem; font-weight: 700; color:#f5f3ff; margin: 30px 0 8px; }
+        .policy-wrap p, .policy-wrap li { font-family:'Work Sans',sans-serif; color:#d0cbe6; font-size: 1rem; line-height: 1.65; }
         .policy-wrap ul { padding-left: 22px; list-style: disc; margin: 6px 0; }
-        .policy-wrap a { color:#5C1FF0; }
+        .policy-wrap a { color:#c5afff; text-decoration:underline; }
     </style>
 </head>
 <body>
@@ -34,28 +34,15 @@
 
 <div class="policy-wrap">
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: November 19, 2026</p>
+    <p class="updated">Last updated: December 13, 2026</p>
 
     <p>This policy explains what Level ("we", "us") collects when you use the Level website and how we use it.</p>
 
-    <h2>What we collect</h2>
-    <ul>
-        <li><strong>Account information.</strong> When you sign up or sign in, we store your email address. If you sign in with Google, Google shares your name, email address, and profile picture with us.</li>
-        <li><strong>Waitlist and newsletter.</strong> The email address you enter to join the waitlist or newsletter.</li>
-        <li><strong>Contact form.</strong> The name and phone number you send us.</li>
-        <li><strong>Card applications.</strong> The name, email, and business details you enter when you apply.</li>
-        <li><strong>Site activity.</strong> Basic events such as page views, sign-ins, and button clicks, tied to the page they happened on.</li>
-    </ul>
-
-    <h2>How we use it</h2>
-    <ul>
-        <li>To create and secure your account and let you sign in.</li>
-        <li>To run the waitlist, process applications, and reply to your messages.</li>
-        <li>To understand how the site is used so we can improve it.</li>
-    </ul>
+    <h2>What we collect and why</h2>
+    <p>When you join the corporate card waitlist, we collect the work email address you enter, plus the signup time. We use your work email for Level launch updates. If you email us about incorporation or another question, we receive the address and any information you send so we can reply.</p>
 
     <h2>Where it is stored</h2>
-    <p>Your information is stored in Supabase, our database provider. Waitlist and contact submissions also trigger an email notification to our team through Formspree. If you sign in with Google, Google processes that sign-in under its own privacy policy.</p>
+    <p>We store corporate card waitlist signups in Supabase, our database provider. Previous versions of the site collected information through accounts, card applications, contact forms, signups, and site activity. The new website does not have those accounts, forms, or applications. The old site used Google for sign-in and Formspree for form notifications.</p>
 
     <h2>What we do not do</h2>
     <p>We do not sell your personal information, and we do not share it with third parties for their marketing.</p>
@@ -63,15 +50,15 @@
     <h2>Your choices</h2>
     <p>You can ask us to see, correct, or delete your information at any time by emailing us.</p>
 
-    <h2>Talking to Mira</h2>
-    <p>If you choose to talk to Mira, our AI assistant, here is exactly what happens with what you say:</p>
+    <h2>Past Mira conversations</h2>
+    <p>The current website does not offer Mira. Here is how past Mira conversations were processed and how to ask about a record:</p>
     <ul>
       <li>During the call, your microphone audio and camera view go to our provider Nuance Labs to run the conversation. Nuance may record audio and video under its own privacy policy.</li>
       <li>After a call, we send conversation text to OpenRouter, an AI routing service, to make a short summary. We restrict which providers can receive it and first request OpenRouter's zero-data-retention routing. That route can still allow retention for safety. If it is unavailable, we can retry with data collection restricted but without requiring zero data retention. OpenRouter or the provider may keep some text for safety review or legal obligations; we cannot promise zero retention. Read more in <a href="https://openrouter.ai/docs/guides/features/zdr" style="text-decoration:underline">OpenRouter's retention policy</a>.</li>
       <li>We keep the full written transcript of the call, together with a short summary: your first name if you gave it, what you asked, and the key details, plus the page you were on and how long the call lasted. Card, bank and similar numbers are removed automatically before anything is saved or emailed. If neither restricted route works, we skip the AI summary and do not retry with unrestricted routing; the transcript is still saved and emailed with a note that the summary was unavailable.</li>
       <li>The transcript and summary are stored in our database (Supabase) and emailed to the Level team's inbox so we can follow up. They are never sold or shared with advertisers.</li>
       <li>"Remember me on this device" is off by default. If you turn it on, Mira uses your past summaries to recognize you the next time you call from the same browser. Leave it off on shared devices, because anyone using that browser could be treated as you while it is on.</li>
-      <li>To decline, simply don't use the Mira feature. To erase what Mira has stored about you, use "Forget my past conversations" in the Mira panel or email us at the address below. That removes the database record right away; transcripts and summaries already emailed to the team cannot be recalled automatically, but you can ask us to delete them, and any recording Nuance Labs made during the call is covered by Nuance's own policy.</li>
+      <li>To ask us to delete a past Mira record or emailed copy, write to the address below. Any recording Nuance Labs made during the call is covered by its own policy.</li>
     </ul>
 
     <h2>Contact</h2>

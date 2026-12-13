@@ -1,476 +1,535 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LEVEL</title>
-    <link rel="stylesheet" type="text/css" href="assets/css/custom.css">
-    <link rel="stylesheet" type="text/css" href="assets/css/animate.css">
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <style>
-      .trusted-bar{background:rgba(255,255,255,0.03);border-top:1px solid rgba(255,255,255,0.07);border-bottom:1px solid rgba(255,255,255,0.07);padding:16px 0;overflow:hidden;}
-      .trusted-inner{display:flex;align-items:center;gap:40px;white-space:nowrap;animation:marquee 22s linear infinite;}
-      @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-      .trusted-company{color:rgba(255,255,255,0.5);font-size:13px;font-weight:500;flex-shrink:0;}
-      .trusted-dot{color:rgba(255,255,255,0.15);flex-shrink:0;}
-      #contact{scroll-margin-top:80px;}
-      .contact-input{width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:14px 16px;color:#fff;font-size:15px;font-family:'Work Sans',sans-serif;outline:none;-webkit-appearance:none;box-sizing:border-box;}
-      .contact-input:focus{border-color:#5C1FF0;}
-      .contact-input::placeholder{color:rgba(255,255,255,0.3);}
-      .btn-signin{background:transparent;border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:30px;padding:8px 20px;font-size:13px;font-weight:500;cursor:pointer;font-family:'Work Sans',sans-serif;transition:all .2s;text-decoration:none;}
-      .btn-signin:hover{border-color:rgba(255,255,255,0.45);background:rgba(255,255,255,0.05);}
-      .btn-signup-hdr{background:#5C1FF0;color:#fff;border:none;border-radius:30px;padding:8px 20px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Work Sans',sans-serif;transition:background .2s;}
-      .btn-signup-hdr:hover{background:#4c10d4;}
-      /* Small-phone header fixes (iPhone 8 / 375px and down): smaller logo + badge, no crowding */
-      @media (max-width: 640px){
-        header .flex.items-center.justify-between{padding:10px 12px !important;}
-        header .hdr-logo{height:26px !important;width:auto !important;}
-        header .beta-badge{font-size:0.52rem !important;padding:1px 6px !important;letter-spacing:0.05em !important;}
-        header .btn-signin,header .btn-signup-hdr{padding:6px 12px !important;font-size:12px !important;}
-        header #authBtns{gap:6px !important;}
-      }
-      .user-pill{display:none;align-items:center;gap:9px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:30px;padding:5px 14px 5px 5px;cursor:pointer;position:relative;}
-      .user-pill.show{display:flex;}
-      .u-avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#5C1FF0,#8B5CF6);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0;overflow:hidden;}
-      .u-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
-      .u-name{font-size:13px;font-weight:500;color:#fff;}
-      .u-dropdown{position:absolute;top:calc(100% + 10px);right:0;background:#fff;border-radius:12px;min-width:200px;box-shadow:0 8px 32px rgba(0,0,0,0.22);overflow:hidden;z-index:300;display:none;}
-      .u-dropdown.open{display:block;}
-      .u-drop-head{padding:14px 16px;border-bottom:1px solid #f3f4f6;}
-      .u-drop-name{font-size:14px;font-weight:600;color:#111827;}
-      .u-drop-email{font-size:12px;color:#6b7280;margin-top:2px;}
-      .u-drop-item{display:flex;align-items:center;gap:10px;padding:11px 16px;color:#374151;font-size:13px;text-decoration:none;cursor:pointer;border:none;background:none;width:100%;font-family:'Work Sans',sans-serif;}
-      .u-drop-item:hover{background:#f9fafb;}
-      .u-drop-item.danger{color:#ef4444;}
-      .u-drop-item.danger:hover{background:#fef2f2;}
-      .auth-overlay{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.84);align-items:center;justify-content:center;overflow-y:auto;-webkit-overflow-scrolling:touch;}
-      .auth-overlay.open{display:flex;}
-      .auth-box{position:relative;background:#fff;border-radius:20px;overflow:hidden;width:100%;max-width:440px;margin:20px;box-shadow:0 32px 80px rgba(0,0,0,0.5);animation:boxIn .25s ease;}
-      @keyframes boxIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-      .auth-head{background:linear-gradient(135deg,#5C1FF0,#8B5CF6);padding:30px 28px 24px;text-align:center;position:relative;}
-      .auth-head h2{color:#fff;font-size:1.25rem;font-weight:700;font-family:'Work Sans',sans-serif;}
-      .auth-head p{color:rgba(255,255,255,0.75);font-size:13px;margin-top:5px;}
-      .auth-close{position:absolute;top:13px;right:13px;background:rgba(255,255,255,0.15);border:none;color:#fff;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;}
-      .auth-body{padding:28px;}
-      .or-divider{display:flex;align-items:center;gap:12px;margin:22px 0;color:#9ca3af;font-size:12px;}
-      .or-divider::before,.or-divider::after{content:'';flex:1;height:1px;background:#e5e7eb;}
-      .f-label{display:block;font-size:11px;font-weight:600;text-transform:uppercase;color:#6b7280;margin-bottom:5px;letter-spacing:0.06em;}
-      .f-input{width:100%;border:1.5px solid #e5e7eb;border-radius:9px;padding:12px 14px;font-size:15px;color:#1f2937;outline:none;font-family:'Work Sans',sans-serif;-webkit-appearance:none;box-sizing:border-box;transition:border-color .2s;margin-bottom:14px;}
-      .f-input:focus{border-color:#5C1FF0;}
-      .btn-auth-submit{width:100%;background:linear-gradient(135deg,#5C1FF0,#8B5CF6);color:#fff;border:none;border-radius:10px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;font-family:'Work Sans',sans-serif;margin-top:4px;transition:opacity .2s;}
-      .btn-auth-submit:hover{opacity:.9;}
-      .auth-error{display:none;background:#fef2f2;border:1px solid #fee2e2;border-radius:8px;padding:10px 13px;font-size:13px;color:#ef4444;margin-bottom:12px;line-height:1.5;}
-      .auth-error.show{display:block;}
-      .auth-success{display:none;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:10px 13px;font-size:13px;color:#15803d;margin-bottom:12px;}
-      .auth-success.show{display:block;}
-      .auth-switch{text-align:center;margin-top:18px;font-size:13px;color:#6b7280;}
-      .auth-switch a{color:#5C1FF0;cursor:pointer;font-weight:600;}
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="dark" name="color-scheme"/>
+<link href="data:," rel="icon"/>
+<title>Level | Join the corporate card waitlist</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --bg:#07060d; --bg2:#0d0b18; --panel:#141126; --panel2:#1a1633;
+    --line:rgba(255,255,255,.09);
+    --text:#f5f3ff; --muted:#b9b4d6; --faint:#8b86ad;
+    --purple:#5b21f5; --purple2:#7c3aed; --violet:#a78bfa;
+    --green:#22c55e; --green-d:#15803d;
+    --amber:#fbbf24;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased; line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  a{color:inherit;text-decoration:none}
+  button,input{font:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 
-      /* Apply Section */
-      .apply-section{background:linear-gradient(135deg,#5C1FF0,#8B5CF6);padding:60px 24px;text-align:center;}
-      .apply-section h2{color:#fff;font-size:clamp(24px,3vw,36px);font-weight:800;margin-bottom:12px;}
-      .apply-section p{color:rgba(255,255,255,0.85);font-size:16px;max-width:520px;margin:0 auto 28px;line-height:1.7;}
-      .btn-apply{background:#fff;color:#5C1FF0;font-weight:700;border:none;border-radius:30px;padding:16px 48px;font-size:16px;cursor:pointer;font-family:'Work Sans',sans-serif;transition:opacity .2s;}
-      .btn-apply:hover{opacity:.9;}
-      .apply-note{color:rgba(255,255,255,0.6);font-size:12px;margin-top:14px;}
-    </style>
+
+
+  /* nav */
+  header{
+    position:sticky;top:0;z-index:20;
+    background:rgba(7,6,13,.88);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:28px;height:72px}
+  .logo{font-size:1.9rem;font-weight:800;letter-spacing:.04em;line-height:1;display:flex;align-items:center;gap:10px}
+  .nav-links{display:flex;gap:26px;margin-left:auto;font-size:.95rem;color:var(--muted)}
+  .nav-links a{padding:8px 2px}
+  .nav-links a:hover{color:#fff}
+  .nav-cta{display:flex;gap:10px;margin-left:auto;align-items:center}
+  .nav-links + .nav-cta{margin-left:0}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border-radius:999px;font-weight:600;cursor:pointer;border:1px solid transparent;
+    min-height:44px;padding:10px 22px;font-size:.95rem;transition:transform .15s,background .15s,border-color .15s;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--purple);color:#fff}
+  .btn-primary:hover{background:var(--purple2)}
+  .btn-white{background:#fff;color:var(--purple)}
+  .btn-white:hover{background:#ede9fe}
+
+  /* hero */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(900px 520px at 82% 18%,rgba(91,33,245,.34),transparent 62%),
+      radial-gradient(700px 460px at 8% 90%,rgba(34,197,94,.10),transparent 60%),
+      linear-gradient(180deg,#0a0817,var(--bg));
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;
+    padding:76px 0 84px;
+  }
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid rgba(167,139,250,.45);background:rgba(124,58,237,.14);
+    color:#d6c9ff;border-radius:999px;padding:7px 15px;
+    font-size:.85rem;font-weight:600;margin-bottom:22px;
+  }
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+  h1{font-size:clamp(2.3rem,4.6vw,3.6rem);line-height:1.12;font-weight:700;margin:0 0 20px;letter-spacing:-.01em}
+  h1 .accent{
+    background:linear-gradient(92deg,#8b5cf6,#c4b5fd);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .lede{font-size:1.12rem;color:var(--muted);margin:0 0 30px;max-width:34rem}
+  .lede strong{color:#fff;font-weight:600}
+  .start-form{display:flex;gap:10px;max-width:520px;flex-wrap:wrap}
+  .start-form input{
+    flex:1 1 240px;min-height:52px;border-radius:999px;border:1px solid rgba(255,255,255,.22);
+    background:rgba(255,255,255,.06);color:#fff;padding:0 22px;font-size:1rem;outline:none;
+  }
+  .start-form input::placeholder{color:var(--faint)}
+  .start-form input:focus{border-color:var(--violet);background:rgba(255,255,255,.09)}
+  .start-form .btn{min-height:52px;padding:0 28px;font-size:1rem}
+  .hero-alt{margin-top:14px;font-size:.92rem;color:var(--faint)}
+  .hero-alt strong{color:#86efac;font-weight:600}
+  .form-note{display:none;margin-top:14px;color:#86efac;font-size:.95rem}
+  .form-note.show{display:block}
+  .form-note.error{color:#fca5a5}
+  .start-form button:disabled{cursor:wait;opacity:.7}
+  .trust{
+    display:flex;gap:10px;align-items:flex-start;margin-top:34px;padding-top:22px;
+    border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;max-width:34rem;
+  }
+  .trust svg{flex:none;margin-top:2px}
+
+  /* card fan */
+  .fan{position:relative;height:430px}
+  .ccard{
+    position:absolute;width:min(360px,84%);aspect-ratio:1.586;border-radius:20px;
+    padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between;
+    box-shadow:0 34px 60px rgba(0,0,0,.55);color:#fff;
+  }
+  .ccard .chip{
+    width:46px;height:34px;border-radius:7px;
+    background:linear-gradient(145deg,#f6d47c,#d9a83c);
+    position:relative;
+  }
+  .ccard .chip::after{content:"";position:absolute;inset:7px 10px;border:1.5px solid rgba(120,80,0,.55);border-radius:4px}
+  .ccard .num{font-size:1.06rem;letter-spacing:.14em;font-weight:500}
+  .ccard .row{display:flex;justify-content:space-between;align-items:flex-end}
+  .ccard .brand{font-weight:800;letter-spacing:.06em;font-size:1.25rem}
+  .ccard .kind{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
+  .ccard.black{background:linear-gradient(145deg,#232323,#050505);top:0;right:6%;transform:rotate(-6deg);z-index:3}
+  .ccard.green{background:linear-gradient(145deg,#1d9e4b,#0d6e31);top:150px;left:0;transform:rotate(-13deg);z-index:2}
+  .ccard.purple{background:linear-gradient(145deg,#6d28f5,#4c12d6);top:185px;right:0;transform:rotate(-7deg);z-index:1}
+
+  /* sections */
+  section{padding:84px 0}
+  .sec-head{max-width:44rem;margin:0 auto 48px;text-align:center}
+  h2{font-size:clamp(1.8rem,3.4vw,2.5rem);font-weight:700;margin:0 0 12px;line-height:1.2}
+  .sec-head p{color:var(--muted);margin:0;font-size:1.05rem}
+
+  .features{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .feature{
+    background:linear-gradient(160deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);padding:32px;
+  }
+  .feature .icon{
+    width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(34,197,94,.14);margin-bottom:20px;
+  }
+  .feature h3{margin:0 0 10px;font-size:1.28rem;font-weight:600}
+  .feature p{margin:0;color:var(--muted)}
+  .feature .price-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+  .feature .price{font-size:1.55rem;font-weight:700;color:#fff}
+  .feature .available{color:#86efac;background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.35);border-radius:999px;padding:4px 11px;font-size:.82rem;font-weight:600}
+  .feature[id]{scroll-margin-top:96px}
+
+  .steps-sec{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:step}
+  .step{padding:8px 10px}
+  .step .n{
+    width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+    background:var(--purple);color:#fff;font-weight:700;font-size:1.1rem;margin-bottom:18px;
+  }
+  .step h3{margin:0 0 8px;font-size:1.18rem;font-weight:600}
+  .step p{margin:0;color:var(--muted)}
+
+  /* final CTA band */
+  .final-cta{
+    background:linear-gradient(120deg,#4c12d6,#6d28f5 55%,#8b5cf6);
+    text-align:center;
+  }
+  .final-cta h2{color:#fff}
+  .final-cta p{color:#e9e2ff;max-width:38rem;margin:0 auto 30px;font-size:1.08rem}
+  .final-cta .fine{margin:20px auto 0;font-size:.9rem;color:#d6c9ff}
+
+  /* faq */
+  .faq-list{max-width:760px;margin:0 auto}
+  .faq-item{border-bottom:1px solid var(--line)}
+  .faq-q{
+    width:100%;background:none;border:0;color:#fff;text-align:left;cursor:pointer;
+    display:flex;justify-content:space-between;align-items:center;gap:16px;
+    padding:22px 4px;font-size:1.08rem;font-weight:600;min-height:56px;
+  }
+  .faq-q .chev{flex:none;transition:transform .25s;color:var(--violet)}
+  .faq-item.open .chev{transform:rotate(180deg)}
+  .faq-a{display:none;padding:0 4px 24px;color:var(--muted);max-width:42rem}
+  .faq-item.open .faq-a{display:block}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);background:#050409;padding:56px 0 40px}
+  .foot-top{display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:flex-start;margin-bottom:40px}
+  .foot-brand p{color:var(--faint);margin:12px 0 0;font-size:.92rem;max-width:26rem}
+  .foot-links{display:flex;flex-wrap:wrap;gap:8px 26px;font-size:.95rem;color:var(--muted)}
+  .foot-links a{padding:8px 2px}
+  .foot-links a:hover{color:#fff}
+  .legal{border-top:1px solid var(--line);padding-top:26px;color:var(--faint);font-size:.85rem;display:grid;gap:8px}
+  .legal p{margin:0}
+
+  @media (max-width:900px){
+    .nav-links{display:none}
+    .hero-grid{grid-template-columns:1fr;padding:52px 0 64px;gap:8px}
+    .fan{height:360px;margin-top:24px}
+    .features{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr;gap:30px}
+    section{padding:60px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 18px}
+    .logo{font-size:1.55rem}
+    .nav{gap:14px;height:64px}
+    .nav-cta .btn{padding:8px 16px;min-height:40px;font-size:.88rem}
+    .fan{height:320px}
+    .ccard{padding:20px 22px}
+    .ccard .num{font-size:.92rem}
+    .ccard.black{right:2%}
+    .ccard.green{top:118px}
+    .ccard.purple{top:150px}
+    .feature{padding:26px 22px}
+    .start-form .btn{flex:1 1 100%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+</style>
 </head>
 <body>
+<header>
+<div class="wrap nav">
+<a class="logo" href="#">LEVEL</a>
+<nav aria-label="Main" class="nav-links">
+<a href="#incorporation">Incorporation · $500</a>
+<a href="#whats-coming">What’s coming</a>
+<a href="#how-it-works">How the waitlist works</a>
+<a href="#faq">FAQs</a>
+</nav>
+<div class="nav-cta">
+<a class="btn btn-primary" href="#waitlist">Join the waitlist</a>
+</div>
+</div>
+</header>
+<main>
+<!-- HERO -->
+<div class="hero" id="waitlist">
+<div class="wrap hero-grid">
+<div>
+<span class="badge"><span class="dot"></span>Coming soon · waitlist open</span>
+<h1>Corporate cards for <span class="accent">founders</span></h1>
+<p class="lede">Level is building virtual and physical corporate cards for founders. Cards aren’t available yet. <strong>Join the waitlist</strong> for updates.</p>
+<form class="start-form" id="startForm" method="post">
+<label for="email" style="position:absolute;left:-9999px">Corporate work email</label>
+<input aria-describedby="workEmailHelp formNote" autocomplete="email" disabled="" id="email" maxlength="254" placeholder="Enter your company email" required="" type="email"/>
+<button class="btn btn-primary" disabled="" type="submit">Join the waitlist</button>
+</form>
+<p class="hero-alt" id="workEmailHelp">Use a corporate work email from your company’s own domain. If you don’t have one, create a company email before joining. <a href="/privacy.html"><u>Privacy policy</u></a></p>
+<p class="form-note" id="formNote" role="status"></p>
+<noscript><p class="hero-alt">Turn on JavaScript to join the waitlist.</p></noscript>
+<p class="hero-alt">We’ll email you with launch updates. There’s no commitment to join.</p>
+<p class="hero-alt">Need a company first? <a href="#incorporation" style="color:#86efac;font-weight:600;text-decoration:underline;text-underline-offset:3px">Incorporation is available now for $500.</a></p>
+<div class="trust">
+<svg aria-hidden="true" fill="none" height="20" viewbox="0 0 24 24" width="20"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z" stroke="#22c55e" stroke-linejoin="round" stroke-width="1.8"></path><path d="M9 12l2 2 4-4" stroke="#22c55e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg>
+<span>Cards aren’t available yet, and joining the waitlist doesn’t open an account. Incorporation services are available now for $500.</span>
+</div>
+</div>
+<div aria-hidden="true" class="fan">
+<div class="ccard purple">
+<div class="chip"></div>
+<div>
+<div class="num">1234  5678  9123  4567</div>
+<div class="row"><span class="kind">Virtual</span><span class="brand">LEVEL</span></div>
+</div>
+</div>
+<div class="ccard green">
+<div class="chip"></div>
+<div>
+<div class="num">1234  5678  9123  4567</div>
+<div class="row"><span class="kind">Physical</span><span class="brand">LEVEL</span></div>
+</div>
+</div>
+<div class="ccard black">
+<div class="chip"></div>
+<div>
+<div class="num">1234  5678  9123  4567</div>
+<div class="row"><span class="kind">Corporate</span><span class="brand">LEVEL</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- WHAT'S COMING -->
+<section id="whats-coming">
+<div class="wrap">
+<div class="sec-head">
+<h2>Available now, and what’s coming</h2>
+<p>Incorporation is available now for $500. Corporate cards are still on the way · full details land before applications open.</p>
+</div>
+<div class="features">
+<article class="feature">
+<div class="icon"><svg aria-hidden="true" fill="none" height="26" viewbox="0 0 24 24" width="26"><rect height="14" rx="3" stroke="#22c55e" stroke-width="1.8" width="19" x="2.5" y="5"></rect><path d="M2.5 10h19" stroke="#22c55e" stroke-width="1.8"></path></svg></div>
+<h3>Virtual and physical cards</h3>
+<p>Virtual and physical cards are planned. Features and availability will be announced before launch.</p>
+</article>
+<article class="feature">
+<div class="icon"><svg aria-hidden="true" fill="none" height="26" viewbox="0 0 24 24" width="26"><circle cx="12" cy="12" r="9" stroke="#22c55e" stroke-width="1.8"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z" stroke="#22c55e" stroke-width="1.8"></path></svg></div>
+<h3>Corporate cards for founders</h3>
+<p>We’re building cards for business spending. We’ll share where they can be used before launch.</p>
+</article>
 
-  <!-- WAITLIST MODAL -->
-  <div id="emailModal" style="display:none;position:fixed;z-index:9998;top:0;left:0;right:0;bottom:0;overflow-y:auto;-webkit-overflow-scrolling:touch;">
-    <div style="display:flex;align-items:center;justify-content:center;min-height:100%;padding:16px;box-sizing:border-box;">
-      <div id="modalBackdrop" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.82);"></div>
-      <div style="position:relative;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.4);width:100%;max-width:480px;z-index:1;">
-        <div style="background:linear-gradient(135deg,#5C1FF0,#8B5CF6);padding:28px 24px 22px;position:relative;">
-          <button id="closeModalButton" style="position:absolute;top:14px;right:14px;background:none;border:none;color:#fff;cursor:pointer;padding:6px;" aria-label="Close">
-            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-          </button>
-          <h3 style="color:#fff;font-size:1.15rem;font-weight:700;font-family:'Work Sans',sans-serif;">Join the Waitlist</h3>
-          <p style="color:#d8b4fe;font-size:13px;margin-top:4px;">Be among the first to experience Level.</p>
-        </div>
-        <div id="modalFormWrap" style="padding:22px 24px;">
-          <form id="waitlistForm" novalidate>
-            <div style="margin-bottom:14px;"><label style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;color:#6b7280;margin-bottom:5px;letter-spacing:0.06em;">Full Name</label><input type="text" name="name" style="width:100%;border:1px solid #e5e7eb;border-radius:8px;padding:12px 14px;font-size:15px;color:#1f2937;outline:none;font-family:'Work Sans',sans-serif;-webkit-appearance:none;box-sizing:border-box;" placeholder="John Doe" required></div>
-            <div style="margin-bottom:14px;"><label style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;color:#6b7280;margin-bottom:5px;letter-spacing:0.06em;">Company Name</label><input type="text" name="company" style="width:100%;border:1px solid #e5e7eb;border-radius:8px;padding:12px 14px;font-size:15px;color:#1f2937;outline:none;font-family:'Work Sans',sans-serif;-webkit-appearance:none;box-sizing:border-box;" placeholder="Acme Inc." required></div>
-            <div style="margin-bottom:14px;"><label style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;color:#6b7280;margin-bottom:5px;letter-spacing:0.06em;">Email Address</label><input type="email" name="email" style="width:100%;border:1px solid #e5e7eb;border-radius:8px;padding:12px 14px;font-size:15px;color:#1f2937;outline:none;font-family:'Work Sans',sans-serif;-webkit-appearance:none;box-sizing:border-box;" placeholder="you@company.com" required></div>
-            <div style="margin-bottom:18px;"><label style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;color:#6b7280;margin-bottom:5px;letter-spacing:0.06em;">Phone Number</label><input type="tel" name="phone" style="width:100%;border:1px solid #e5e7eb;border-radius:8px;padding:12px 14px;font-size:15px;color:#1f2937;outline:none;font-family:'Work Sans',sans-serif;-webkit-appearance:none;box-sizing:border-box;" placeholder="+1 (555) 000-0000" required></div>
-            <div id="formError" style="display:none;color:#ef4444;font-size:13px;margin-bottom:10px;"></div>
-            <button type="submit" id="modalSubmitBtn" style="width:100%;background:linear-gradient(135deg,#5C1FF0,#8B5CF6);color:#fff;font-weight:600;font-size:15px;padding:14px;border:none;border-radius:10px;cursor:pointer;font-family:'Work Sans',sans-serif;">
-              <span id="submitBtnText">Join Waitlist</span><span id="submitBtnLoader" style="display:none;">Submitting…</span>
-            </button>
-          </form>
-        </div>
-        <div id="modalSuccess" style="display:none;padding:48px 24px;text-align:center;">
-          <div style="width:56px;height:56px;border-radius:50%;background:#EDE9FE;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;">
-            <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="#5C1FF0"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-          </div>
-          <h4 style="color:#1f2937;font-size:1.15rem;font-weight:700;font-family:'Work Sans',sans-serif;">You're on the list!</h4>
-          <p style="margin-top:8px;font-size:14px;color:#6b7280;">Thanks for signing up. We'll be in touch soon.</p>
-          <button id="modalSuccessClose" style="background:#5C1FF0;color:#fff;font-weight:600;border:none;border-radius:30px;padding:10px 32px;margin-top:22px;cursor:pointer;font-family:'Work Sans',sans-serif;">Close</button>
-        </div>
-      </div>
-    </div>
-  </div>
+<article class="feature" id="incorporation">
+<div class="icon"><svg aria-hidden="true" fill="none" height="26" viewbox="0 0 24 24" width="26"><path d="M6 3h8l4 4v14H6V3z" stroke="#22c55e" stroke-linejoin="round" stroke-width="1.8"></path><path d="M14 3v4h4M9 13l2 2 4-4" stroke="#22c55e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg></div>
+<h3>Incorporation services</h3>
+<p>Don’t have a company yet? Level now sells incorporation services, so you can form your business while corporate cards are on the way.</p>
+<div class="price-row"><span class="price">$500</span><span class="available">Available now</span></div>
+<p><a class="btn btn-white" href="mailto:levelcardhq@gmail.com?subject=Level%20incorporation">Ask about incorporation</a></p>
+</article>
+</div>
+</div>
+</section>
+<!-- HOW THE WAITLIST WORKS -->
+<section class="steps-sec" id="how-it-works">
+<div class="wrap">
+<div class="sec-head">
+<h2>How the waitlist works</h2>
+<p>Three steps between you and launch day.</p>
+</div>
+<div class="steps">
+<div class="step">
+<div class="n">1</div>
+<h3>Join the waitlist</h3>
+<p>Enter your corporate work email above. There’s no application or commitment.</p>
+</div>
+<div class="step">
+<div class="n">2</div>
+<h3>Get launch updates</h3>
+<p>We’ll keep you posted as we get closer to opening, including pricing and eligibility details.</p>
+</div>
+<div class="step">
+<div class="n">3</div>
+<h3>Apply when access opens</h3>
+<p>We’ll share how to apply when applications open.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- FINAL CTA -->
+<section class="final-cta">
+<div class="wrap">
+<h2>Get updates from Level</h2>
+<p>Corporate cards for founders are on the way. Join the waitlist today for launch updates.</p>
+<a class="btn btn-white" href="#waitlist" style="min-height:54px;padding:0 34px;font-size:1.02rem">Join the waitlist</a>
+<p class="fine">Free to join · No commitment · Corporate work email required</p>
+</div>
+</section>
+<!-- FAQ -->
+<section id="faq">
+<div class="wrap">
+<div class="sec-head">
+<h2>Frequently asked questions</h2>
+<p>What Level is, how the waitlist works, and what to expect before launch.</p>
+</div>
+<div class="faq-list" id="faqList">
+<div class="faq-item">
+<button aria-expanded="false" class="faq-q">What is Level?
+            <svg aria-hidden="true" class="chev" fill="none" height="20" viewbox="0 0 24 24" width="20"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg>
+</button>
+<div class="faq-a">Level is building virtual and physical corporate cards for founders. Join the waitlist for launch updates. Incorporation services are available now for $500.</div>
+</div>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-q">When does Level launch?
+            <svg aria-hidden="true" class="chev" fill="none" height="20" viewbox="0 0 24 24" width="20"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg>
+</button>
+<div class="faq-a">We haven’t announced a launch date. Join the waitlist to get updates.</div>
+</div>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-q">Who is the waitlist for?
+            <svg aria-hidden="true" class="chev" fill="none" height="20" viewbox="0 0 24 24" width="20"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg>
+</button>
+<div class="faq-a">The waitlist is for founders and teams interested in corporate cards. Sign up with a corporate work email from your company’s own domain. Joining does not establish eligibility.</div>
+</div>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-q">Do I need an existing company to join?
+            <svg aria-hidden="true" class="chev" fill="none" height="20" viewbox="0 0 24 24" width="20"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg>
+</button>
+<div class="faq-a">You need a corporate work email from your company’s domain. Personal email addresses, including Gmail and Outlook.com, aren’t accepted. If you don’t have a company email, create one before joining.</div>
+</div>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-q">How much does incorporation cost?
+            <svg aria-hidden="true" class="chev" fill="none" height="20" viewbox="0 0 24 24" width="20"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg>
+</button>
+<div class="faq-a">Level offers incorporation services for $500. <a href="mailto:levelcardhq@gmail.com?subject=Level%20incorporation"><u>Email Level</u></a> to get started and confirm what’s included and whether filing fees apply.</div>
+</div>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-q">Does joining the waitlist open an account?
+            <svg aria-hidden="true" class="chev" fill="none" height="20" viewbox="0 0 24 24" width="20"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg>
+</button>
+<div class="faq-a">No. Joining signs you up for launch updates. It doesn’t open a bank account, issue a card or move money.</div>
+</div>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-q">Is the waitlist free? Am I committing to anything?
+            <svg aria-hidden="true" class="chev" fill="none" height="20" viewbox="0 0 24 24" width="20"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg>
+</button>
+<div class="faq-a">Yes, joining is free, and there’s no commitment. You’re simply asking us to email you when early access opens. If Level isn’t right for you at that point, you can ignore the invite · nothing is charged and no account is created.</div>
+</div>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-q">What happens after I join?
+            <svg aria-hidden="true" class="chev" fill="none" height="20" viewbox="0 0 24 24" width="20"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg>
+</button>
+<div class="faq-a">Your email is saved for launch updates. We’ll share more about applications when details are ready.</div>
+</div>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-q">How do early-access invites work?
+            <svg aria-hidden="true" class="chev" fill="none" height="20" viewbox="0 0 24 24" width="20"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg>
+</button>
+<div class="faq-a">We’ll share details as launch approaches. Joining the waitlist doesn’t guarantee access or approval.</div>
+</div>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-q">What cards will Level offer?
+            <svg aria-hidden="true" class="chev" fill="none" height="20" viewbox="0 0 24 24" width="20"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg>
+</button>
+<div class="faq-a">Level is planning virtual and physical corporate cards. We’ll share card features and availability before applications open.</div>
+</div>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-q">Can I get cards for my team?
+            <svg aria-hidden="true" class="chev" fill="none" height="20" viewbox="0 0 24 24" width="20"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg>
+</button>
+<div class="faq-a">Cards for teams are planned. Team size limits, features and pricing haven’t been announced.</div>
+</div>
 
-  <!-- AUTH MODAL -->
-  <div class="auth-overlay" id="authOverlay">
-    <div class="auth-box">
-      <div class="auth-head">
-        <button class="auth-close" id="authClose" aria-label="Close">
-          <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-        <h2 id="authTitle">Sign in to Level</h2>
-        <p id="authSubtitle">Access your Level account and dashboard</p>
-      </div>
-      <div class="auth-body">
-        <div id="authError" class="auth-error"></div>
-        <div id="authSuccess" class="auth-success"></div>
-        <div id="nameRow" style="display:none;">
-          <label class="f-label">Full Name</label>
-          <input class="f-input" id="authName" type="text" placeholder="Your name" autocomplete="name">
-        </div>
-        <label class="f-label">Email</label>
-        <input class="f-input" id="authEmail" type="email" placeholder="you@company.com" autocomplete="email">
-        <label class="f-label">Password</label>
-        <input class="f-input" id="authPass" type="password" placeholder="••••••••" autocomplete="current-password" style="margin-bottom:0;">
-        <button class="btn-auth-submit" id="authSubmitBtn" onclick="handleEmailAuth()">Sign In</button>
-        <div class="auth-switch" id="authSwitch">
-          Don't have an account? <a onclick="switchAuthMode()">Sign up free</a>
-        </div>
-      </div>
-    </div>
-  </div>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-q">What will I need when applications open?
+            <svg aria-hidden="true" class="chev" fill="none" height="20" viewbox="0 0 24 24" width="20"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg>
+</button>
+<div class="faq-a">We haven’t announced final application requirements. To join the waitlist, you only need a corporate work email.</div>
+</div>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-q">What will Level cost?
+            <svg aria-hidden="true" class="chev" fill="none" height="20" viewbox="0 0 24 24" width="20"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg>
+</button>
+<div class="faq-a">The waitlist is free. Card pricing hasn’t been announced. Incorporation services are available for $500; contact Level for details.</div>
+</div>
 
-  <!-- HEADER -->
-	<header class="bg-header wow fadeInDown">
-		<div class="flex items-center justify-between p-4 container mx-auto">
-		    <div class="flex items-center gap-2">
-		        <img src="assets/images/logo.svg" alt="Logo" class="h-10 hdr-logo">
-		        <span class="beta-badge" style="font-size:0.65rem;font-weight:700;letter-spacing:0.08em;color:#fff;background:linear-gradient(135deg,#5C1FF0,#8B5CF6);padding:2px 8px;border-radius:999px;text-transform:uppercase;opacity:0.92;font-family:'Work Sans',sans-serif;">Beta</span>
-		    </div>
-		    <nav class="hidden md:flex space-x-8" style="align-items:center;">
-		        <div style="position:relative;" id="products-nav-wrap">
-			        <button id="products-nav-btn" class="text-gray font-normal focus:outline-none" style="display:flex;align-items:center;gap:4px;cursor:pointer;background:none;border:none;">Products <svg style="width:12px;height:12px;margin-top:1px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
-			        <div id="products-nav-menu" style="display:none;position:absolute;top:calc(100% + 10px);left:0;min-width:200px;background:#fff;border-radius:10px;box-shadow:0 8px 32px rgba(0,0,0,0.18);overflow:hidden;z-index:200;">
-			            <a href="level-grant.html" style="display:block;padding:11px 16px;color:#374151;font-size:14px;text-decoration:none;" onmouseover="this.style.background='#F3F0FF'" onmouseout="this.style.background=''">Level Grant</a>
-			            <a href="level-loan.html" style="display:block;padding:11px 16px;color:#374151;font-size:14px;text-decoration:none;" onmouseover="this.style.background='#F3F0FF'" onmouseout="this.style.background=''">Level Loan</a>
-			            <a href="level-giftcard.html" style="display:block;padding:11px 16px;color:#374151;font-size:14px;text-decoration:none;" onmouseover="this.style.background='#F3F0FF'" onmouseout="this.style.background=''">Level Gift Card</a>
-			            <a href="levelpay.html" style="display:flex;align-items:center;justify-content:space-between;padding:11px 16px;color:#374151;font-size:14px;text-decoration:none;" onmouseover="this.style.background='#F3F0FF'" onmouseout="this.style.background=''">LevelPay <span style="font-size:10px;background:#e0e7ff;color:#4F46E5;padding:2px 7px;border-radius:999px;font-weight:600;">Soon</span></a>
-			            <a href="level-black.html" style="display:flex;align-items:center;justify-content:space-between;padding:11px 16px;color:#374151;font-size:14px;text-decoration:none;border-top:1px solid #f3f4f6;" onmouseover="this.style.background='#F9FAFB'" onmouseout="this.style.background=''">Level Black <span style="font-size:10px;background:#111827;color:#fff;padding:2px 7px;border-radius:999px;font-weight:600;">Invite Only</span></a>
-			        </div>
-			    </div>
-		        <a href="global.html" class="text-gray font-normal">Global</a>
-		        <a href="startups.html" class="text-gray font-normal">Startups</a>
-		        <a href="about.html" class="text-gray font-normal">About Us</a>
-		        <a href="#" class="text-gray font-normal">FAQs</a>
-		    </nav>
-		    <div id="authBtns" style="display:flex;align-items:center;gap:8px;">
-		      <button class="btn-signin" onclick="openAuth('signin')">Sign In</button>
-		      <button class="btn-signup-hdr" onclick="openAuth('signup')">Sign Up</button>
-		    </div>
-		    <div style="position:relative;" id="userWrap">
-		      <div class="user-pill" id="userPill" onclick="toggleUserDrop()">
-		        <div class="u-avatar" id="uAvatar"><span id="uInitial"></span></div>
-		        <span class="u-name" id="uName"></span>
-		        <svg style="width:11px;height:11px;color:rgba(255,255,255,.45);flex-shrink:0;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-		        <div class="u-dropdown" id="uDrop" onclick="event.stopPropagation()">
-		          <div class="u-drop-head">
-		            <div class="u-drop-name" id="uDropName"></div>
-		            <div class="u-drop-email" id="uDropEmail"></div>
-		          </div>
-		          <a href="dashboard.html" class="u-drop-item">
-		            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-		            Dashboard
-		          </a>
-		          <button class="u-drop-item danger" onclick="signOut()">
-		            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7"/></svg>
-		            Sign Out
-		          </button>
-		        </div>
-		      </div>
-		    </div>
-		    <div class="md:hidden">
-		        <button id="mobile-menu-button" class="text-white focus:outline-none">
-		            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
-		        </button>
-		    </div>
-		    <div id="mobile-menu" class="md:hidden hidden">
-		        <div class="flex flex-col space-y-2">
-		            <a href="level-grant.html" class="text-gray font-normal">Level Grant</a>
-		            <a href="level-loan.html" class="text-gray font-normal">Level Loan</a>
-		            <a href="level-giftcard.html" class="text-gray font-normal">Level Gift Card</a>
-		            <a href="levelpay.html" class="text-gray font-normal">LevelPay</a>
-		            <a href="level-black.html" class="text-gray font-normal">Level Black</a>
-		            <a href="global.html" class="text-gray font-normal">Global</a>
-		            <a href="startups.html" class="text-gray font-normal">Startups</a>
-		            <a href="about.html" class="text-gray font-normal">About Us</a>
-		            <a href="#" class="text-gray font-normal">FAQs</a>
-		            <hr style="border-color:rgba(255,255,255,0.1);">
-		            <a class="text-gray font-normal" style="cursor:pointer;" onclick="openAuth('signin')">Sign In</a>
-		            <a class="text-gray font-normal" style="cursor:pointer;" onclick="openAuth('signup')">Sign Up</a>
-		        </div>
-		    </div>
-		</div>
-	</header>
-
-	<!-- BANNER -->
-	<div class="banner">
-		<div class="container mx-auto px-4">
-			<div class="flex HOME justify-center gap-4 pt-24 pb-24" style="align-items:stretch;">
-				<div class="banner-box w-50 wow fadeInLeft">
-					<h1 class="text-white font-bold lg:text-5xl eudoxus">Control your <span class="text-gradient">finances</span> with Level.</h1>
-					<p class="text-white font-18 font-400 mt-4 mb-4">Safeguard and simplify your payments with cutting-edge virtual card solutions</p>
-					<button id="bannerWaitlistBtn" class="font-normal text-white bg-blue-500 hover:bg-blue-700 py-2 px-4 rounded" style="cursor:pointer;border:none;">Join Waitlist</button>
-					<div class="apps flex justify-start gap-3 mt-4">
-						<a href="#" class="d-inline"><img src="assets/images/play.svg"></a>
-						<a href="#" class="d-inline"><img src="assets/images/apple.svg"></a>
-					</div>
-				</div>
-				<div class="content-images relative w-50">
-					<img src="assets/images/card1.svg" class="card-img card1 wow fadeInDown">
-					<img src="assets/images/card2.svg" class="card-img card2 wow fadeInLeft">
-					<img src="assets/images/card3.svg" class="card-img card3 wow fadeInRight">
-				</div>
-			</div>
-		</div>
-	</div>
-
-	<!-- FEATURES -->
-	<div class="pt-12 pb-12 wow fadeInUp">
-	   	<div class="container mx-auto">
-	        <div class="newsletter w-10/12 mx-auto">
-				<div class="heading text-center">
-				   	<h1 class="text-white font-bold lg:text-4xl eudoxus">Everything you need, in one place</h1>
-				   	<p class="text-gray font-18 font-normal mt-2">Cards, accounts and business tools from Level.</p>
-				</div>
-			</div>
-		</div>
-	</div>
-	<div class="pb-12 container mx-auto wow fadeInUp">
-		<div class="flex flex-wrap justify-center gap-4" style="align-items:stretch;">
-			<div class="content-box w-33"><div><img src="assets/images/icon.svg"><p class="text-white font-medium text-base md:text-lg lg:text-2xl mt-3 mb-3">Virtual/Physical Card</p><p class="text-gray font-18 font-400 mt-2">Access to virtual cards and physical cards to make payments anywhere in the world.</p></div></div>
-			<div class="content-box w-33"><div><img src="assets/images/icon.svg"><p class="text-white font-medium text-base md:text-lg lg:text-2xl mt-3 mb-3">Global Corporate Card</p><p class="text-gray font-18 font-400 mt-2">With just $1.00 in your business bank account, get a global corporate card to elevate your company's financial management.</p></div></div>
-			<div class="content-box w-33"><div><img src="assets/images/icon.svg"><p class="text-white font-medium text-base md:text-lg lg:text-2xl mt-3 mb-3">Incorporation Services</p><p class="text-gray font-18 font-400 mt-2">Seamless LLC and C-Corp formation services for businesses looking to establish their legal entity quickly and efficiently.</p></div></div>
-		</div>
-	</div>
-
-	<!-- APPLY SECTION -->
-	<div class="apply-section wow fadeInUp">
-		<div class="container mx-auto">
-			<h2 class="eudoxus">Apply for Your Level Card 1</h2>
-			<p>Get approved in minutes. Level Card 1 members receive a free $1 grant — no repayment required. This is real money, on us, to help you get started.</p>
-			<button class="btn-apply" onclick="window.location.href='apply.html'">Apply Now — It's Free</button>
-			<p class="apply-note">Only available to Level Card 1 members · $1 free grant · No payback required</p>
-		</div>
-	</div>
-
-	<!-- CONTACT -->
-	<div id="contact" class="pt-12 pb-16 wow fadeInUp" style="background:rgba(255,255,255,0.02);">
-		<div class="container mx-auto px-4">
-			<div style="max-width:480px;margin:0 auto;">
-				<p class="text-center font-normal mb-3" style="font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.38);">GET IN TOUCH</p>
-				<h2 class="text-white font-bold eudoxus text-center mb-2" style="font-size:clamp(22px,3vw,34px);">Contact Us</h2>
-				<p class="text-gray font-normal text-center mb-8" style="font-size:15px;line-height:1.6;">Have questions? We'd love to hear from you. Leave your name and number and we'll reach out shortly.</p>
-				<form id="contactForm" novalidate>
-					<div style="margin-bottom:12px;"><input type="text" name="name" class="contact-input" placeholder="Full Name" required></div>
-					<div style="margin-bottom:16px;"><input type="tel" name="phone" class="contact-input" placeholder="Phone Number" required></div>
-					<div id="contactError" style="display:none;color:#f87171;font-size:13px;margin-bottom:10px;"></div>
-					<button type="submit" id="contactBtn" class="btn-theme text-white font-normal" style="width:100%;border:none;cursor:pointer;text-align:center;font-size:15px;">Send Message</button>
-				</form>
-				<p id="contactSuccess" style="display:none;text-align:center;margin-top:16px;color:#a78bfa;font-size:15px;">✓ Message sent! We'll be in touch soon.</p>
-			</div>
-		</div>
-	</div>
-
-	<!-- FOOTER -->
-    <div class="pt-8 pb-5 wow fadeInUp">
-	    <div class="container mx-auto px-8">
-	        <div class="flex flex-wrap justify-between py-9">
-			    <div class="w-full md:w-1/2 lg:w-1/2 pt-4 pb-4">
-			        <div class="footer_box">
-			        	<img src="assets/images/logo.svg" width="106px" class="mx-1">
-			        	<p class="text-gray font-18 font-400 mt-2">Pursuant to a license by Level International, Inc.</p>
-			        </div>
-			 	</div>
-			 	<div class="w-full md:w-1/2 lg:w-1/2 pt-4 pb-4">
-			        <div class="footer_box flex flex-wrap justify-end gap-5">
-			        	<a href="#"><img src="assets/images/fb.svg"></a>
-			        	<a href="#"><img src="assets/images/twitter.svg"></a>
-			        	<a href="#"><img src="assets/images/insta.svg"></a>
-			        	<a href="#"><img src="assets/images/emai.svg"></a>
-			        </div>
-			 	</div>
-			</div>
-	    </div>
-    	<div class="container mx-auto">
-        	<div class="w-full bottom-fotter">
-			    <div class="footer_box text-center">
-			        <p class="text-white font-18 font-medium uppercase mt-5 circularstd">COPYRIGHT @ 2026 LEVEL &nbsp;&middot;&nbsp; <a href="privacy.html?v=20261211" style="color:#8B5CF6;">PRIVACY</a></p>
-			    </div>
-			</div>
-		</div>
-	</div>
-
-<script src="assets/js/wow.js"></script>
-<script>new WOW().init();</script>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-q">Can I leave the waitlist or change my email?
+            <svg aria-hidden="true" class="chev" fill="none" height="20" viewbox="0 0 24 24" width="20"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg>
+</button>
+<div class="faq-a">Yes. <a href="mailto:levelcardhq@gmail.com?subject=Level%20waitlist"><u>Email Level</u></a> to leave the waitlist or change your address.</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap">
+<div class="foot-top">
+<div class="foot-brand">
+<span class="logo" style="font-size:1.6rem">LEVEL</span>
+<p>Incorporation available now for $500. Corporate cards for founders are coming soon.</p>
+</div>
+<nav aria-label="Footer" class="foot-links">
+<a href="#incorporation">Incorporation · $500</a>
+<a href="#whats-coming">What’s coming</a>
+<a href="#how-it-works">How the waitlist works</a>
+<a href="#faq">FAQ</a>
+<a href="#waitlist">Join the waitlist</a>
+</nav>
+</div>
+<div class="legal">
+<p>© 2026 Level International, Inc. </p>
+<p>Level is not yet offering cards. Joining the waitlist does not guarantee an account. <a href="/privacy.html"><u>Privacy policy</u></a></p>
+</div>
+</div>
+</footer>
 <script>
-var authMode = 'signin';
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var item = btn.parentElement;
+      var wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function (i) {
+        i.classList.remove('open');
+        i.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+      });
+      if (!wasOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
 
-window.addEventListener('load', function() { restoreSession(); });
-
-function restoreSession() {
-  var saved = localStorage.getItem('level_user');
-  if (saved) { try { renderUserSignedIn(JSON.parse(saved)); } catch(e) { localStorage.removeItem('level_user'); } }
-}
-
-function saveAndLogin(profile) {
-  localStorage.setItem('level_user', JSON.stringify(profile));
-  renderUserSignedIn(profile);
-  closeAuth();
-  window.location.href = 'dashboard.html';
-}
-
-function renderUserSignedIn(user) {
-  document.getElementById('authBtns').style.display = 'none';
-  var pill = document.getElementById('userPill');
-  pill.classList.add('show');
-  var firstName = user.name ? user.name.split(' ')[0] : user.email.split('@')[0];
-  document.getElementById('uName').textContent = firstName;
-  document.getElementById('uDropName').textContent = user.name || firstName;
-  document.getElementById('uDropEmail').textContent = user.email;
-  document.getElementById('uInitial').textContent = (user.name || user.email).charAt(0).toUpperCase();
-}
-
-function clearSession() {
-  localStorage.removeItem('level_user');
-  document.getElementById('authBtns').style.display = 'flex';
-  document.getElementById('userPill').classList.remove('show');
-  document.getElementById('uDrop').classList.remove('open');
-}
-
-function signOut() { clearSession(); }
-function toggleUserDrop() { document.getElementById('uDrop').classList.toggle('open'); }
-document.addEventListener('click', function(e) {
-  if (!document.getElementById('userWrap').contains(e.target)) document.getElementById('uDrop').classList.remove('open');
-  if (!document.getElementById('products-nav-wrap').contains(e.target)) document.getElementById('products-nav-menu').style.display = 'none';
-});
-
-function openAuth(mode) {
-  authMode = mode || 'signin';
-  document.getElementById('authTitle').textContent = mode === 'signup' ? 'Create your Level account' : 'Sign in to Level';
-  document.getElementById('authSubtitle').textContent = mode === 'signup' ? 'Join founders building with Level' : 'Access your account and dashboard';
-  document.getElementById('authSubmitBtn').textContent = mode === 'signup' ? 'Create Account' : 'Sign In';
-  document.getElementById('nameRow').style.display = mode === 'signup' ? 'block' : 'none';
-  document.getElementById('authSwitch').innerHTML = mode === 'signup'
-    ? 'Already have an account? <a onclick="switchAuthMode()">Sign in</a>'
-    : "Don't have an account? <a onclick=\"switchAuthMode()\">Sign up free</a>";
-  document.getElementById('authError').classList.remove('show');
-  document.getElementById('authSuccess').classList.remove('show');
-  document.getElementById('authEmail').value = '';
-  document.getElementById('authPass').value = '';
-  if (document.getElementById('authName')) document.getElementById('authName').value = '';
-  document.getElementById('authOverlay').classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeAuth() {
-  document.getElementById('authOverlay').classList.remove('open');
-  document.body.style.overflow = '';
-}
-
-function switchAuthMode() { openAuth(authMode === 'signin' ? 'signup' : 'signin'); }
-document.getElementById('authClose').addEventListener('click', closeAuth);
-document.getElementById('authOverlay').addEventListener('click', function(e) { if (e.target === this) closeAuth(); });
-
-function handleEmailAuth() {
-  var errEl = document.getElementById('authError');
-  errEl.classList.remove('show');
-  var email = document.getElementById('authEmail').value.trim();
-  var pass = document.getElementById('authPass').value;
-  var name = authMode === 'signup' ? (document.getElementById('authName').value.trim() || '') : '';
-  if (!email || !pass) { errEl.textContent = 'Please enter your email and password.'; errEl.classList.add('show'); return; }
-  if (!email.includes('@')) { errEl.textContent = 'Please enter a valid email address.'; errEl.classList.add('show'); return; }
-  if (pass.length < 6) { errEl.textContent = 'Password must be at least 6 characters.'; errEl.classList.add('show'); return; }
-  var accounts = JSON.parse(localStorage.getItem('level_accounts') || '{}');
-  if (authMode === 'signup') {
-    if (accounts[email]) { errEl.textContent = 'An account with this email already exists.'; errEl.classList.add('show'); return; }
-    var newUser = { name: name || email.split('@')[0], email: email, password: btoa(pass), picture: '', createdAt: new Date().toISOString(), approved: false, balance: 0 };
-    accounts[email] = newUser;
-    localStorage.setItem('level_accounts', JSON.stringify(accounts));
-    saveAndLogin({ name: newUser.name, email: newUser.email, picture: '' });
-  } else {
-    var account = accounts[email];
-    if (!account) { errEl.textContent = 'No account found with this email.'; errEl.classList.add('show'); return; }
-    if (btoa(pass) !== account.password) { errEl.textContent = 'Incorrect password.'; errEl.classList.add('show'); return; }
-    saveAndLogin({ name: account.name, email: account.email, picture: account.picture || '' });
+  const waitlistForm = document.getElementById('startForm');
+  const emailInput = document.getElementById('email');
+  const submitButton = waitlistForm.querySelector('button');
+  const formNote = document.getElementById('formNote');
+  const waitlistEndpoint = 'https://fnxguxmdgugfngfqwhum.supabase.co/rest/v1/rpc/join_level_company_waitlist';
+  const supabasePublishableKey = 'sb_publishable_BvjeIICESchKljpPI0ZfNA_IopMyN7M';
+  function showNote(message, error) {
+    formNote.textContent = message;
+    formNote.classList.add('show');
+    formNote.classList.toggle('error', error);
+    if (error) emailInput.setAttribute('aria-invalid', 'true');
+    else emailInput.removeAttribute('aria-invalid');
   }
-}
-
-var pBtn = document.getElementById('products-nav-btn');
-var pMenu = document.getElementById('products-nav-menu');
-pBtn.addEventListener('click', function(e) { e.stopPropagation(); pMenu.style.display = pMenu.style.display === 'block' ? 'none' : 'block'; });
-document.getElementById('mobile-menu-button').addEventListener('click', function() { document.getElementById('mobile-menu').classList.toggle('hidden'); });
-
-var wlModal = document.getElementById('emailModal');
-function openWaitlist() { wlModal.style.display = 'block'; document.body.style.overflow = 'hidden'; }
-function closeWaitlist() {
-  wlModal.style.display = 'none'; document.body.style.overflow = '';
-  document.getElementById('waitlistForm').reset();
-  document.getElementById('modalFormWrap').style.display = 'block';
-  document.getElementById('modalSuccess').style.display = 'none';
-}
-document.getElementById('bannerWaitlistBtn').addEventListener('click', openWaitlist);
-document.getElementById('closeModalButton').addEventListener('click', closeWaitlist);
-document.getElementById('modalBackdrop').addEventListener('click', closeWaitlist);
-document.getElementById('modalSuccessClose').addEventListener('click', closeWaitlist);
-
-document.getElementById('waitlistForm').addEventListener('submit', async function(e) {
-  e.preventDefault();
-  if (!this.checkValidity()) { this.reportValidity(); return; }
-  document.getElementById('submitBtnText').style.display = 'none';
-  document.getElementById('submitBtnLoader').style.display = 'inline';
-  document.getElementById('modalSubmitBtn').disabled = true;
-  try {
-    var res = await fetch('https://formspree.io/f/mkndqvaz', { method:'POST', body:new FormData(this), headers:{'Accept':'application/json'} });
-    if (res.ok) { document.getElementById('modalFormWrap').style.display = 'none'; document.getElementById('modalSuccess').style.display = 'block'; }
-    else { document.getElementById('submitBtnText').style.display = 'inline'; document.getElementById('submitBtnLoader').style.display = 'none'; document.getElementById('modalSubmitBtn').disabled = false; }
-  } catch(err) { document.getElementById('submitBtnText').style.display = 'inline'; document.getElementById('submitBtnLoader').style.display = 'none'; document.getElementById('modalSubmitBtn').disabled = false; }
-});
-
-var _nf=document.getElementById('newsletterForm'); if(_nf) _nf.addEventListener('submit', async function(e) {
-  e.preventDefault();
-  var emailInput = document.getElementById('newsletterEmail');
-  if (!emailInput.value || !emailInput.validity.valid) { emailInput.reportValidity(); return; }
-  var btn = document.getElementById('newsletterBtn');
-  btn.textContent = 'Submitting…'; btn.disabled = true;
-  var data = new FormData(); data.append('email', emailInput.value);
-  try {
-    var res = await fetch('https://formspree.io/f/mkndqvaz', { method:'POST', body:data, headers:{'Accept':'application/json'} });
-    if (res.ok) { this.style.display='none'; var msg=document.getElementById('newsletterMsg'); msg.textContent="✓ You're on the list!"; msg.style.display='block'; }
-    else { btn.textContent='Join Waitlist'; btn.disabled=false; }
-  } catch { btn.textContent='Join Waitlist'; btn.disabled=false; }
-});
-
-document.getElementById('contactForm').addEventListener('submit', async function(e) {
-  e.preventDefault();
-  if (!this.checkValidity()) { this.reportValidity(); return; }
-  var btn = document.getElementById('contactBtn');
-  btn.textContent = 'Sending…'; btn.disabled = true;
-  try {
-    var res = await fetch('https://formspree.io/f/mkndqvaz', { method:'POST', body:new FormData(this), headers:{'Accept':'application/json'} });
-    if (res.ok) { this.style.display='none'; document.getElementById('contactSuccess').style.display='block'; }
-    else { btn.textContent='Send Message'; btn.disabled=false; }
-  } catch { btn.textContent='Send Message'; btn.disabled=false; }
-});
+  emailInput.addEventListener('input', () => emailInput.removeAttribute('aria-invalid'));
+  waitlistForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (submitButton.disabled) return;
+    const email = emailInput.value.trim();
+    submitButton.disabled = true;
+    submitButton.textContent = 'Joining…';
+    formNote.classList.remove('show');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 9000);
+    try {
+      const response = await fetch(waitlistEndpoint, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json', apikey:supabasePublishableKey},
+        body: JSON.stringify({p_email:email}), signal:controller.signal
+      });
+      if (!response.ok) throw new Error('save failed');
+      const result = await response.json();
+      if (result === 'ok') {
+        waitlistForm.reset();
+        showNote('You’re on the waitlist. We’ll email you with Level launch updates.', false);
+      } else if (result === 'work_email_required') {
+        showNote('Use your corporate work email from your company’s domain. Gmail and other personal emails aren’t accepted. If you don’t have a company email, create one before joining.', true);
+        emailInput.focus();
+      } else if (result === 'invalid') {
+        showNote('Enter a valid corporate work email.', true);
+        emailInput.focus();
+      } else throw new Error('unexpected response');
+    } catch (_) {
+      showNote('We couldn’t save your email. Please try again.', false);
+    } finally {
+      clearTimeout(timeout);
+      submitButton.textContent = 'Join the waitlist';
+      submitButton.disabled = false;
+    }
+  });
+  emailInput.disabled = submitButton.disabled = false;
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="assets/js/level-config.js"></script>
-<script src="assets/js/level-supabase.js"></script>
-<script src="assets/js/level-mira.js?v=20261211"></script>
-<script src="assets/js/level-max.js"></script>
 </body>
 </html>
